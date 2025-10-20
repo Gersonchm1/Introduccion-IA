@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: 'Pruebas separadas por prompt de preguntas técnicas JS Junior'
+
+env:
+  GEMINI_API_KEY: AIzaSyB_5h2VGZOaDOd5fL7AFiT8Bf5AJFXvBGE
+
+providers:
+  - id: google:gemini-2.5-flash
+    config:
+      apiKey: AIzaSyB_5h2VGZOaDOd5fL7AFiT8Bf5AJFXvBGE
+
+prompts:
+  - |
+    ¿Cuáles son las 10 preguntas técnicas más comunes que le hacen a un desarrollador JavaScript Junior en una entrevista 
+    (foco en Node.js y core JS) relacionadas con {{tema}}? 
+    Estoy preparando {{proyecto}} y quiero reforzar mis conocimientos en {{contexto}}.
+
+tests:
+  # 1
+  - prompt_index: 0
+    vars:
+      tema: "asíncronía y callbacks"
+      proyecto: "una API REST para gestión de tareas"
+      contexto: "callbacks, promises y async/await"
+    assert:
+      - type: icontains
+        value: "asíncronía"
+
+  # 2
+  - prompt_index: 0
+    vars:
+      tema: "event loop y ciclo de ejecución"
+      proyecto: "aplicación de chat en tiempo real"
+      contexto: "cómo Node.js maneja operaciones no bloqueantes"
+    assert:
+      - type: icontains
+        value: "event loop"
+
+  # 3
+  - prompt_index: 0
+    vars:
+      tema: "módulos y require/import"
+      proyecto: "gestión de inventarios"
+      contexto: "modularizar código y reutilizar componentes"
+    assert:
+      - type: icontains
+        value: "módulos"
+
+  # 4
+  - prompt_index: 0
+    vars:
+      tema: "tipos de datos y coerción"
+      proyecto: "aplicación de calculadora avanzada"
+      contexto: "diferencias entre == y === y conversiones automáticas"
+    assert:
+      - type: icontains
+        value: "coerción"
+
+  # 5
+  - prompt_index: 0
+    vars:
+      tema: "manipulación del DOM"
+      proyecto: "dashboard interactivo de métricas"
+      contexto: "selección, modificación y eventos de elementos HTML"
+    assert:
+      - type: icontains
+        value: "DOM"
+
+  # 6
+  - prompt_index: 0
+    vars:
+      tema: "promesas y manejo de errores"
+      proyecto: "consumo de APIs externas"
+      contexto: "try/catch y manejo de rejections"
+    assert:
+      - type: icontains
+        value: "promesas"
+
+  # 7
+  - prompt_index: 0
+    vars:
+      tema: "closures y scope"
+      proyecto: "sistema de autenticación"
+      contexto: "variables privadas y alcance de funciones"
+    assert:
+      - type: icontains
+        value: "closures"
+
+  # 8
+  - prompt_index: 0
+    vars:
+      tema: "eventos y listeners"
+      proyecto: "aplicación de formularios dinámicos"
+      contexto: "captura de eventos y delegación de eventos"
+    assert:
+      - type: icontains
+        value: "eventos"
+
+  # 9
+  - prompt_index: 0
+    vars:
+      tema: "asincronía con streams en Node.js"
+      proyecto: "procesamiento de archivos grandes"
+      contexto: "lectura y escritura eficiente de datos"
+    assert:
+      - type: icontains
+        value: "streams"
+
+  # 10
+  - prompt_index: 0
+    vars:
+      tema: "JSON y manipulación de objetos"
+      proyecto: "API para intercambio de datos entre clientes"
+      contexto: "parseo, stringify y manejo de objetos complejos"
+    assert:
+      - type: icontains
+        value: "JSON"

@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: 'Pruebas separadas por prompt de correos a Trainer'
+
+env:
+  GEMINI_API_KEY: AIzaSyB_5h2VGZOaDOd5fL7AFiT8Bf5AJFXvBGE
+
+providers:
+  - id: google:gemini-2.5-flash
+    config:
+      apiKey: AIzaSyB_5h2VGZOaDOd5fL7AFiT8Bf5AJFXvBGE
+
+prompts:
+  - |
+    Necesito escribir un correo para mi Trainer para decirle que no entendí bien el último tema, 
+    con un tono proactivo para solicitar refuerzo sobre {{tema}}. 
+    Estoy trabajando en {{proyecto}} y quiero mejorar mi comprensión de {{contexto}}.
+
+tests:
+ 
+
+  
+  - prompt_index: 0
+    vars:
+      tema: "funciones y modularización"
+      proyecto: "desarrollo de una API REST"
+      contexto: "cómo dividir el código en módulos reutilizables"
+    assert:
+      - type: icontains
+        value: "proactivo"
+
+
+  
+  - prompt_index: 0
+    vars:
+      tema: "manejo de errores en Python"
+      proyecto: "aplicación de seguimiento de tareas"
+      contexto: "try, except y logging de fallos"
+    assert:
+      - type: icontains
+        value: "último tema"
+
+  
+  - prompt_index: 0
+    vars:
+      tema: "decoradores y closures"
+      proyecto: "automatización de reportes"
+      contexto: "funciones que modifican el comportamiento de otras funciones"
+    assert:
+      - type: icontains
+        value: "comprensión"
+
+  
+  - prompt_index: 0
+    vars:
+      tema: "concurrencia y hilos"
+      proyecto: "simulación de procesos paralelos"
+      contexto: "threads y asyncio para optimizar ejecución"
+    assert:
+      - type: icontains
+        value: "Trainer"
+
+  
+  - prompt_index: 0
+    vars:
+      tema: "manipulación de archivos CSV"
+      proyecto: "análisis de datos de ventas"
+      contexto: "lectura, escritura y transformación de datos"
+    assert:
+      - type: icontains
+        value: "correo"
+
+  
+  - prompt_index: 0
+    vars:
+      tema: "bases de datos con SQLAlchemy"
+      proyecto: "gestión de clientes y pedidos"
+      contexto: "consultas complejas y relaciones entre tablas"
+    assert:
+      - type: icontains
+        value: "tema"
+
+  
+  - prompt_index: 0
+    vars:
+      tema: "visualización de datos con Matplotlib"
+      proyecto: "dashboard de métricas"
+      contexto: "gráficos que representen KPIs de forma clara"
+    assert:
+      - type: icontains
+        value: "proyecto"
+

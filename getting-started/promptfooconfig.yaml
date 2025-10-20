@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: 'Pruebas separadas por prompt'
+
+env:
+  GEMINI_API_KEY: AIzaSyB_5h2VGZOaDOd5fL7AFiT8Bf5AJFXvBGE
+
+providers:
+  - id: google:gemini-2.5-flash
+    config:
+      apiKey: AIzaSyB_5h2VGZOaDOd5fL7AFiT8Bf5AJFXvBGE
+
+prompts:
+  - |
+    Soy un Camper estudiando actualmente en Campuslands en la ruta de {{ruta}}.
+    Estoy trabajando en un proyecto relacionado con {{proyecto}}.
+    Necesito que me expliques la diferencia fundamental entre una lista y una tupla en Python,
+    usando un ejemplo práctico relacionado con {{contexto_real}}.
+
+tests:
+  # 1
+  - prompt_index: 0
+    vars:
+      ruta: "Node.js con enfoque en backend distribuido"
+      proyecto: "microservicios que gestionan transacciones bancarias"
+      contexto_real: "movimientos financieros que no deberían cambiar una vez registrados"
+    assert:
+      - type: icontains
+        value: "tupla"
+
+  # 2
+  - prompt_index: 0
+    vars:
+      ruta: "Ciencia de datos con Python"
+      proyecto: "análisis de pacientes en un hospital"
+      contexto_real: "datos personales del paciente que deben permanecer inmutables"
+    assert:
+      - type: icontains
+        value: "lista"
+
+  # 3
+  - prompt_index: 0
+    vars:
+      ruta: "Desarrollo de videojuegos con Python"
+      proyecto: "motor de combate RPG"
+      contexto_real: "estadísticas base de un personaje que no deben cambiar durante la partida"
+    assert:
+      - type: icontains
+        value: "inmutable"
+
+  # 4
+  - prompt_index: 0
+    vars:
+      ruta: "Inteligencia artificial"
+      proyecto: "sistema de recomendación para películas"
+      contexto_real: "géneros cinematográficos fijos frente a lista dinámica de usuarios activos"
+    assert:
+      - type: icontains
+        value: "dinámico"
+
+  # 5
+  - prompt_index: 0
+    vars:
+      ruta: "Ciberseguridad con Python"
+      proyecto: "sistema de roles de acceso"
+      contexto_real: "permisos del sistema que nunca pueden cambiar en ejecución"
+    assert:
+      - type: icontains
+        value: "seguridad"
+
+  # 6
+  - prompt_index: 0
+    vars:
+      ruta: "Internet de las cosas (IoT)"
+      proyecto: "red de sensores de temperatura"
+      contexto_real: "rangos permitidos de temperatura que son constantes"
+    assert:
+      - type: icontains
+        value: "sensor"
+
+  # 7
+  - prompt_index: 0
+    vars:
+      ruta: "Data Engineering con Python"
+      proyecto: "pipeline de datos en streaming"
+      contexto_real: "estructura de columnas que no se debe modificar vs datos entrantes que sí cambian"
+    assert:
+      - type: icontains
+        value: "estructura"
+
+  # 8
+  - prompt_index: 0
+    vars:
+      ruta: "Desarrollo web Full Stack"
+      proyecto: "aplicación de reservas de hoteles"
+      contexto_real: "tipos de habitaciones fijas frente a lista de clientes que varía"
+    assert:
+      - type: icontains
+        value: "reserva"
+
+  # 9
+  - prompt_index: 0
+    vars:
+      ruta: "Automatización con Python"
+      proyecto: "sistema de control industrial"
+      contexto_real: "parámetros de calibración inmutables vs lecturas de sensores cambiantes"
+    assert:
+      - type: icontains
+        value: "industrial"
+
+ 
